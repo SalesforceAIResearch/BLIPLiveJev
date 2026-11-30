@@ -1,0 +1,6 @@
+checkpoint: checkpoints/pretrained
+manifest: data/prepared/evaluation.jsonl
+output_dir: outputs/evaluation/pretrained
+judge_model: gpt-4.1
+judge_concurrency: 8
+generator_config: configs/generator.yaml

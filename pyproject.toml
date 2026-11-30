@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blip-live-jev"
+version = "0.1.0"
+description = "Pretrained streaming video controller inference and evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
+dependencies = ["numpy==2.3.1", "PyYAML>=6.0", "torch==2.11.0"]
+
+[project.optional-dependencies]
+runtime = [
+    "peft==0.18.1",
+    "transformers==5.5.0",
+    "torchvision==0.26.0",
+    "Pillow==11.3.0",
+    "opencv-python-headless==5.0.0.93",
+    "safetensors==0.7.0",
+    "accelerate==1.13.0",
+    "huggingface-hub==1.8.0",
+    "tokenizers==0.22.2",
+]
+fast-kernels = [
+    "flash-linear-attention==0.3.2",
+    "fla-core==0.3.2",
+    "causal-conv1d==1.7.0",
+    "einops==0.8.2",
+]
+judge = ["openai>=1.50,<3"]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+blip-live = "blip_live.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.uv]
+required-version = ">=0.9.4"
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+# Compile the CUDA extension against the exact runtime Torch ABI.
+[tool.uv.extra-build-dependencies]
+causal-conv1d = [{ requirement = "torch", match-runtime = true }, "packaging", "ninja", "wheel"]
+
+[tool.uv.extra-build-variables]
+causal-conv1d = { CAUSAL_CONV1D_FORCE_BUILD = "TRUE", MAX_JOBS = "4" }
+
+# Upstream setup.py imports Torch to compute otherwise static package metadata.
+[[tool.uv.dependency-metadata]]
+name = "causal-conv1d"
+version = "1.7.0"
+requires-dist = ["torch", "packaging", "ninja"]

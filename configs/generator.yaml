@@ -1,0 +1,4 @@
+backbone: Qwen/Qwen3.5-35B-A3B
+revision: 59d61f3ce65a6d9863b86d2e96597125219dc754
+checkpoint: checkpoints/answer-generator
+max_new_tokens: 96

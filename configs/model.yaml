@@ -1,0 +1,12 @@
+# Controller architecture and supported streaming contract.
+controller:
+  backbone: Qwen/Qwen3.5-2B
+  revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+  adaptation: lora
+  head: pointer
+  actions: [Silence, Hold, Response]
+streaming:
+  fps: 1
+  window_frames: 32
+  vision_tokens_per_frame: 144
+  history: self_generated
