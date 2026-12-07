@@ -15,14 +15,14 @@ dependencies = ["numpy==2.3.1", "PyYAML>=6.0", "torch==2.11.0"]
 [project.optional-dependencies]
 runtime = [
     "peft==0.18.1",
-    "transformers==5.5.0",
+    "transformers==5.24.1",
     "torchvision==0.26.0",
-    "Pillow==11.3.0",
+    "Pillow==13.0.0",
     "opencv-python-headless==5.0.0.93",
-    "safetensors==0.7.0",
+    "safetensors==0.8.0",
     "accelerate==1.13.0",
-    "huggingface-hub==1.8.0",
-    "tokenizers==0.22.2",
+    "huggingface-hub==1.31.0",
+    "tokenizers==0.23.2",
 ]
 fast-kernels = [
     "flash-linear-attention==0.3.2",
